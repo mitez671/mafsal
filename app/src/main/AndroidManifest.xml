@@ -1,8 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.mafsal.workshop">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ir.mafsal.workshop.board">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
-    <application android:label="مفصل" android:icon="@drawable/launcher" android:allowBackup="true"
+    <application android:label="مفصل · میز اتصال" android:icon="@drawable/launcher" android:allowBackup="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false">
-        <activity android:name=".WorkshopActivity" android:exported="true"
+        <activity android:name="ir.mafsal.workshop.WorkshopActivity" android:screenOrientation="sensorLandscape" android:exported="true"
             android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

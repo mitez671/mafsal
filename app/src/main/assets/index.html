@@ -3,45 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141d27">
-<title>مفصل · کارگاه حرکت</title>
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#111a22">
+<title>مفصل · میز اتصال</title>
+<link rel="stylesheet" href="board.css">
 <script defer src="mechanics.js"></script>
-<script defer src="studio.js"></script>
+<script defer src="graph.js"></script>
+<script defer src="board.js"></script>
 </head>
 <body>
-<header><div class="top"><div class="brand"><span>◇</span><div><strong>مفصل<b>.</b></strong><small>کارگاه حرکت</small></div></div><button class="help" id="help">ⓘ راهنما</button></div></header>
-<main>
-<section class="intro">
-<div><p class="eyebrow">کارگاه مکانیکی</p><h1 id="title"></h1><p id="description"></p></div>
-<div class="actions"><button class="primary" id="save">ذخیرهٔ طرح</button><button id="export">↓ <span>خروجی تصویر</span></button></div>
+<header class="mast">
+  <div class="brand"><span class="logo" data-icon="logo"></span><div><strong>مفصل<span>.</span></strong><small>میز اتصال</small></div></div>
+  <div class="project"><h1 id="title"></h1><button class="quiet" id="projects" title="طرح‌ها"><span data-icon="folder"></span><span>طرح‌ها</span></button></div>
+  <div class="actions">
+    <button class="quiet" id="help" title="راهنما" aria-label="راهنما"><span data-icon="help"></span></button>
+    <button class="quiet" id="export" title="خروجی تصویر" aria-label="خروجی تصویر"><span data-icon="download"></span></button>
+    <button class="quiet" id="save" title="ذخیرهٔ طرح"><span data-icon="save"></span><span class="wide">ذخیره</span></button>
+    <button class="solid" id="toggle" title="پخش / مکث"><span data-icon="play"></span><span class="wide">پخش</span></button>
+  </div>
+</header>
+
+<main class="workspace">
+<aside class="library" aria-label="جعبه‌ابزار">
+  <div class="pane-title"><span data-icon="parts"></span><b>جعبه‌ابزار</b></div>
+  <div id="categories" class="categories" aria-label="گروه قطعات"></div>
+  <div id="catalog" class="catalog"></div>
+  <div class="library-foot"><button id="group" class="quiet" title="ساخت قطعه از چند قطعه"><span data-icon="module"></span><span>قطعهٔ سفارشی</span></button></div>
+</aside>
+<section class="stage" aria-label="میز مکانیکی">
+  <div id="viewport" class="viewport" aria-label="میز قطعات و اتصال‌ها">
+    <div id="world" class="world">
+      <svg id="wires" aria-label="اتصال‌ها" overflow="visible"></svg>
+      <div id="cards"></div>
+    </div>
+  </div>
+  <div class="stage-top"><span class="pill" id="runState"></span><span class="pill instructions" id="stageHint"></span></div>
+  <div class="stage-bottom">
+    <div class="legend"><span><i class="linear"></i> خطی</span><span><i class="rotary"></i> چرخشی</span></div>
+    <div class="zoom" aria-label="بزرگ‌نمایی" dir="ltr">
+      <button id="zoomOut" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">−</button>
+      <output id="zoomLevel" aria-label="درصد بزرگ‌نمایی"></output>
+      <button id="zoomIn" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">+</button>
+      <button id="fit" title="نمای کل طرح" aria-label="نمای کل طرح"><span data-icon="fit"></span></button>
+    </div>
+  </div>
 </section>
-<div class="bench">
-<aside class="panel library"><h2>جعبه‌ابزار</h2><div class="sidebar">
-<p class="label">طرح‌های شروع</p><div id="presets" class="items"></div>
-<p class="label separation">قطعه‌های این طرح <span id="count"></span></p><div id="parts" class="items"></div>
-<button class="stretch" id="add">＋ افزودن قطعه</button><button class="stretch subtle" id="open">طرح‌های ذخیره‌شده</button>
-</div></aside>
-<section class="center" aria-label="شبیه‌سازی">
-<div class="blueprint">
-<div class="stage-bar"><span id="state" role="status"></span><span id="code" dir="ltr"></span></div>
-<div class="drawing"><canvas width="840" height="490" id="canvas" aria-label="طرح متحرک سازوکار"></canvas><div id="wheelHit"></div></div>
-<div class="stage-bar"><span><i class="mint"></i> مسیر حرکت</span><span>دستهٔ نارنجی را بچرخان</span></div>
-</div>
-<div class="panel transport">
-<button class="play" id="play" aria-label="پخش">▶</button><button id="reset" aria-label="بازگشت به زاویهٔ صفر">↺</button>
-<label class="angle"><span>زاویهٔ دسته</span><output id="angleRead" dir="ltr"></output><input id="angle" aria-label="زاویهٔ دسته" type="range" min="0" max="360" dir="ltr"></label>
-<select id="speed" aria-label="سرعت پخش" dir="ltr"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
-<label class="check"><input type="checkbox" id="trace" checked> ردِ حرکت</label>
-</div>
-</section>
-<aside class="panel inspector"><h2>تنظیم قطعه</h2><div class="sidebar">
-<div class="selected" id="selection"></div><div id="fields"></div>
-<label class="label separation" for="source">محرک ورودی</label><select id="source"></select>
-<button class="stretch subtle danger" id="remove">حذف قطعه</button>
-</div></aside>
-</div>
+<aside class="inspector" id="inspector" aria-label="تنظیمات قطعه" hidden>
+  <div class="pane-title"><span data-icon="sliders"></span><b>تنظیمات</b><button id="closeInspector" class="quiet" aria-label="بستن تنظیمات">×</button></div>
+  <div id="inspectorContent"></div>
+</aside>
 </main>
-<dialog id="dialog"><div class="dialog-top"><h2 id="dialogTitle"></h2><button id="close" aria-label="بستن">×</button></div><div id="dialogBody"></div></dialog>
+
+<dialog id="dialog">
+ <div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" class="quiet" aria-label="بستن">×</button></div>
+ <div id="dialogBody"></div>
+</dialog>
 <div id="toast" role="status" hidden></div>
-</body></html>
+</body>
+</html>

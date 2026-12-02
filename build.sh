@@ -17,7 +17,7 @@ mkdir -p "$work/classes" "$work/dex" "$work/assets"
 python3 "$project/standalone.py" "$work/assets/workshop.html"
 "$tools/aapt2" compile --dir "$source/res" -o "$work/res.zip"
 "$tools/aapt2" link -I "$platform" --manifest "$source/AndroidManifest.xml" -A "$work/assets" \
-  --version-code 1 --version-name 1.0.0 "$work/res.zip" -o "$work/unsigned.apk"
+  --version-code 2 --version-name 2.0.0 "$work/res.zip" -o "$work/unsigned.apk"
 java_source="$source/java/ir/mafsal/workshop/WorkshopActivity.java"
 if [[ -n "${MAFSAL_ECJ_JAR:-}" ]]; then
   java -jar "$MAFSAL_ECJ_JAR" -8 -bootclasspath "$platform:$tools/core-lambda-stubs.jar" \
