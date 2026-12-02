@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141d27">
+<title>مفصل · کارگاه حرکت</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="mechanics.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header><div class="top"><div class="brand"><span>◇</span><div><strong>مفصل<b>.</b></strong><small>کارگاه حرکت</small></div></div><button class="help" id="help">ⓘ راهنما</button></div></header>
+<main>
+<section class="intro">
+<div><p class="eyebrow">کارگاه مکانیکی</p><h1 id="title"></h1><p id="description"></p></div>
+<div class="actions"><button class="primary" id="save">ذخیرهٔ طرح</button><button id="export">↓ <span>خروجی تصویر</span></button></div>
+</section>
+<div class="bench">
+<aside class="panel library"><h2>جعبه‌ابزار</h2><div class="sidebar">
+<p class="label">طرح‌های شروع</p><div id="presets" class="items"></div>
+<p class="label separation">قطعه‌های این طرح <span id="count"></span></p><div id="parts" class="items"></div>
+<button class="stretch" id="add">＋ افزودن قطعه</button><button class="stretch subtle" id="open">طرح‌های ذخیره‌شده</button>
+</div></aside>
+<section class="center" aria-label="شبیه‌سازی">
+<div class="blueprint">
+<div class="stage-bar"><span id="state" role="status"></span><span id="code" dir="ltr"></span></div>
+<div class="drawing"><canvas width="840" height="490" id="canvas" aria-label="طرح متحرک سازوکار"></canvas><div id="wheelHit"></div></div>
+<div class="stage-bar"><span><i class="mint"></i> مسیر حرکت</span><span>دستهٔ نارنجی را بچرخان</span></div>
+</div>
+<div class="panel transport">
+<button class="play" id="play" aria-label="پخش">▶</button><button id="reset" aria-label="بازگشت به زاویهٔ صفر">↺</button>
+<label class="angle"><span>زاویهٔ دسته</span><output id="angleRead" dir="ltr"></output><input id="angle" aria-label="زاویهٔ دسته" type="range" min="0" max="360" dir="ltr"></label>
+<select id="speed" aria-label="سرعت پخش" dir="ltr"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+<label class="check"><input type="checkbox" id="trace" checked> ردِ حرکت</label>
+</div>
+</section>
+<aside class="panel inspector"><h2>تنظیم قطعه</h2><div class="sidebar">
+<div class="selected" id="selection"></div><div id="fields"></div>
+<label class="label separation" for="source">محرک ورودی</label><select id="source"></select>
+<button class="stretch subtle danger" id="remove">حذف قطعه</button>
+</div></aside>
+</div>
+</main>
+<dialog id="dialog"><div class="dialog-top"><h2 id="dialogTitle"></h2><button id="close" aria-label="بستن">×</button></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
